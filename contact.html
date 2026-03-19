@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="home.html">Home</a>
+      <span>/</span>
+      <span>Contact</span>
+    </div>
+  </div>
+
+  <div class="page-content container">
+    <div class="page-header">
+      <h1>Contact Us</h1>
+    </div>
+
+    <div class="layout-main-side">
+      <!-- Left: Contact Information -->
+      <div>
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2>Contact Information</h2>
+          </div>
+          <div class="card-body-compact">
+            <div class="qv-specs">
+              <div class="qv-spec">
+                <span class="label">Company</span>
+                <span class="value">LamiPak Industries LLC</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Address</span>
+                <span class="value">P.O. Box 8028, Industrial Area 2, Ajman, UAE</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Phone</span>
+                <span class="value"><a href="tel:+97167434988">+971 6 743 4988</a></span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Fax</span>
+                <span class="value">+971 6 743 4987</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Email</span>
+                <span class="value"><a href="mailto:info@lamipak.com">info@lamipak.com</a></span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Sales Email</span>
+                <span class="value"><a href="mailto:sales@lamipak.com">sales@lamipak.com</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Business Hours</h2>
+          </div>
+          <div class="card-body-compact">
+            <div class="qv-specs">
+              <div class="qv-spec">
+                <span class="label">Sunday - Thursday</span>
+                <span class="value">8:00 AM - 5:00 PM (GST)</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Friday</span>
+                <span class="value">Closed</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Saturday</span>
+                <span class="value">Closed</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Emergency Support</span>
+                <span class="value"><a href="tel:+971501234567">+971 50 123 4567</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Message Form -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Send a Message</h2>
+          </div>
+          <div class="card-body">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" id="contact-name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="contact-email" placeholder="you@company.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject</label>
+                <select class="form-select" id="contact-subject">
+                  <option value="">Select a subject...</option>
+                  <option value="order">Order Inquiry</option>
+                  <option value="pricing">Pricing & Quotation</option>
+                  <option value="artwork">Artwork & Design</option>
+                  <option value="delivery">Delivery & Logistics</option>
+                  <option value="quality">Quality & Compliance</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Order Reference (optional)</label>
+                <input type="text" class="form-input" id="contact-order" placeholder="e.g. ORD-20250201">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-input" id="contact-message" rows="5" placeholder="Describe your inquiry in detail..." style="resize:vertical;" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-checkbox">
+                  <input type="checkbox" id="contact-copy"> Send me a copy of this message
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">Send Message</button>
+            </form>
+
+            <!-- Success Message -->
+            <div class="hidden" id="contact-success" style="text-align:center;padding:24px 0;">
+              <div style="font-size:36px;margin-bottom:8px;">&#9989;</div>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">Message Sent</h3>
+              <p class="text-muted" style="font-size:13px;margin-bottom:16px;">We will get back to you within 24 business hours.</p>
+              <button class="btn btn-default btn-sm" onclick="resetContactForm()">Send Another Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (!initCommon('contact')) throw new Error('Auth required');
+
+    // Pre-fill from user data
+    const user = getUser();
+    if (user) {
+      document.getElementById('contact-name').value = user.name || '';
+      document.getElementById('contact-email').value = user.email || '';
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Missing Fields', 'Please fill in all required fields');
+        return;
+      }
+
+      // Simulate send
+      document.getElementById('contact-submit-btn').textContent = 'Sending...';
+      document.getElementById('contact-submit-btn').disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('contact-success').classList.remove('hidden');
+        showToast('Message Sent', 'Your inquiry has been submitted successfully');
+      }, 800);
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-submit-btn').textContent = 'Send Message';
+      document.getElementById('contact-submit-btn').disabled = false;
+      if (user) {
+        document.getElementById('contact-name').value = user.name || '';
+        document.getElementById('contact-email').value = user.email || '';
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - Products</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="home.html">Home</a>
+      <span>/</span>
+      <span>Products</span>
+    </div>
+  </div>
+
+  <div class="page-content container">
+    <div class="page-header">
+      <h1>Products</h1>
+      <div class="page-header-actions">
+        <span class="text-muted" id="result-count">9 products</span>
+      </div>
+    </div>
+
+    <div class="layout-sidebar">
+      <!-- Left: Filter Panel -->
+      <div class="filter-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Filters</h2>
+            <button class="btn btn-link btn-sm" onclick="clearFilters()">Clear</button>
+          </div>
+          <div class="card-body-compact">
+            <!-- Search -->
+            <div class="form-group">
+              <input type="text" class="form-input" id="search-input" placeholder="Search products..." oninput="applyFilters()">
+            </div>
+
+            <!-- Format -->
+            <div class="filter-section">
+              <div class="filter-section-title">Format</div>
+              <div class="filter-group-scroll">
+                <label class="filter-option"><input type="checkbox" value="TBA-65S" onchange="applyFilters()"> TBA-65S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-80B" onchange="applyFilters()"> TBA-80B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-100B" onchange="applyFilters()"> TBA-100B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-100S" onchange="applyFilters()"> TBA-100S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-125B" onchange="applyFilters()"> TBA-125B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-125S" onchange="applyFilters()"> TBA-125S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-150B" onchange="applyFilters()"> TBA-150B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-150S" onchange="applyFilters()"> TBA-150S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-160B" onchange="applyFilters()"> TBA-160B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-180S" onchange="applyFilters()"> TBA-180S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-200B" onchange="applyFilters()"> TBA-200B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-200S" onchange="applyFilters()"> TBA-200S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-220B" onchange="applyFilters()"> TBA-220B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-250B" onchange="applyFilters()"> TBA-250B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-250S" onchange="applyFilters()"> TBA-250S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-280S" onchange="applyFilters()"> TBA-280S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-300B" onchange="applyFilters()"> TBA-300B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-330B" onchange="applyFilters()"> TBA-330B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-330S" onchange="applyFilters()"> TBA-330S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-350B" onchange="applyFilters()"> TBA-350B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-375S" onchange="applyFilters()"> TBA-375S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-400B" onchange="applyFilters()"> TBA-400B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-450S" onchange="applyFilters()"> TBA-450S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-500B" onchange="applyFilters()"> TBA-500B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-500S" onchange="applyFilters()"> TBA-500S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-600B" onchange="applyFilters()"> TBA-600B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-700S" onchange="applyFilters()"> TBA-700S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-750B" onchange="applyFilters()"> TBA-750B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-800S" onchange="applyFilters()"> TBA-800S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-1000B" onchange="applyFilters()"> TBA-1000B</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-1000S" onchange="applyFilters()"> TBA-1000S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-1250S" onchange="applyFilters()"> TBA-1250S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-1500S" onchange="applyFilters()"> TBA-1500S</label>
+                <label class="filter-option"><input type="checkbox" value="TBA-2000S" onchange="applyFilters()"> TBA-2000S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-80B" onchange="applyFilters()"> LBA-80B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-100B" onchange="applyFilters()"> LBA-100B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-100B-H" onchange="applyFilters()"> LBA-100B-H</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-125S" onchange="applyFilters()"> LBA-125S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-150B" onchange="applyFilters()"> LBA-150B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-200B" onchange="applyFilters()"> LBA-200B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-200S" onchange="applyFilters()"> LBA-200S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-250B" onchange="applyFilters()"> LBA-250B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-250S" onchange="applyFilters()"> LBA-250S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-330S" onchange="applyFilters()"> LBA-330S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-500B" onchange="applyFilters()"> LBA-500B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-1000B" onchange="applyFilters()"> LBA-1000B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA-1000S" onchange="applyFilters()"> LBA-1000S</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-100B" onchange="applyFilters()"> SBA-100B</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-200S" onchange="applyFilters()"> SBA-200S</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-250B" onchange="applyFilters()"> SBA-250B</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-330S" onchange="applyFilters()"> SBA-330S</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-500B" onchange="applyFilters()"> SBA-500B</label>
+                <label class="filter-option"><input type="checkbox" value="SBA-1000B" onchange="applyFilters()"> SBA-1000B</label>
+                <label class="filter-option"><input type="checkbox" value="200S" onchange="applyFilters()"> 200S</label>
+                <label class="filter-option"><input type="checkbox" value="LBA1000B" onchange="applyFilters()"> LBA1000B</label>
+                <label class="filter-option"><input type="checkbox" value="LBA100B-H" onchange="applyFilters()"> LBA100B-H</label>
+                <label class="filter-option"><input type="checkbox" value="1000B" onchange="applyFilters()"> 1000B</label>
+              </div>
+            </div>
+
+            <!-- Machine -->
+            <div class="filter-section">
+              <div class="filter-section-title">Machine</div>
+              <div class="filter-group-scroll">
+                <label class="filter-option"><input type="checkbox" value="SIG CFA122" onchange="applyFilters()"> SIG CFA122</label>
+                <label class="filter-option"><input type="checkbox" value="SIG CFA312" onchange="applyFilters()"> SIG CFA312</label>
+                <label class="filter-option"><input type="checkbox" value="SIG CFA412" onchange="applyFilters()"> SIG CFA412</label>
+                <label class="filter-option"><input type="checkbox" value="SIG CFA712" onchange="applyFilters()"> SIG CFA712</label>
+                <label class="filter-option"><input type="checkbox" value="SIG CFA812" onchange="applyFilters()"> SIG CFA812</label>
+                <label class="filter-option"><input type="checkbox" value="SIG CFA822" onchange="applyFilters()"> SIG CFA822</label>
+                <label class="filter-option"><input type="checkbox" value="SIG Combibloc" onchange="applyFilters()"> SIG Combibloc</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak A1" onchange="applyFilters()"> Tetra Pak A1</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak A3" onchange="applyFilters()"> Tetra Pak A3</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak A3/Speed" onchange="applyFilters()"> Tetra Pak A3/Speed</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak A3/Flex" onchange="applyFilters()"> Tetra Pak A3/Flex</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak A3/CompactFlex" onchange="applyFilters()"> Tetra Pak A3/CompactFlex</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak TT/3" onchange="applyFilters()"> Tetra Pak TT/3</label>
+                <label class="filter-option"><input type="checkbox" value="Tetra Pak" onchange="applyFilters()"> Tetra Pak</label>
+                <label class="filter-option"><input type="checkbox" value="Elopak PS-70" onchange="applyFilters()"> Elopak PS-70</label>
+                <label class="filter-option"><input type="checkbox" value="Elopak PS-80" onchange="applyFilters()"> Elopak PS-80</label>
+                <label class="filter-option"><input type="checkbox" value="Elopak E-PS80" onchange="applyFilters()"> Elopak E-PS80</label>
+                <label class="filter-option"><input type="checkbox" value="Elopak E-PS120" onchange="applyFilters()"> Elopak E-PS120</label>
+                <label class="filter-option"><input type="checkbox" value="Elopak" onchange="applyFilters()"> Elopak</label>
+                <label class="filter-option"><input type="checkbox" value="LamiPak LP100" onchange="applyFilters()"> LamiPak LP100</label>
+                <label class="filter-option"><input type="checkbox" value="LamiPak LP200" onchange="applyFilters()"> LamiPak LP200</label>
+                <label class="filter-option"><input type="checkbox" value="LamiPak LP300" onchange="applyFilters()"> LamiPak LP300</label>
+                <label class="filter-option"><input type="checkbox" value="LamiPak LP500" onchange="applyFilters()"> LamiPak LP500</label>
+                <label class="filter-option"><input type="checkbox" value="IPI Isi Fill 10" onchange="applyFilters()"> IPI Isi Fill 10</label>
+                <label class="filter-option"><input type="checkbox" value="IPI Isi Fill 20" onchange="applyFilters()"> IPI Isi Fill 20</label>
+              </div>
+            </div>
+
+            <!-- Filling -->
+            <div class="filter-section">
+              <div class="filter-section-title">Filling</div>
+              <div class="filter-group-scroll">
+                <label class="filter-option"><input type="checkbox" value="Fruit Juice" onchange="applyFilters()"> Fruit Juice</label>
+                <label class="filter-option"><input type="checkbox" value="UHT Milk" onchange="applyFilters()"> UHT Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Pasteurized Milk" onchange="applyFilters()"> Pasteurized Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Soy Milk" onchange="applyFilters()"> Soy Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Oat Milk" onchange="applyFilters()"> Oat Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Almond Milk" onchange="applyFilters()"> Almond Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Coconut Milk" onchange="applyFilters()"> Coconut Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Rice Milk" onchange="applyFilters()"> Rice Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Dairy" onchange="applyFilters()"> Dairy</label>
+                <label class="filter-option"><input type="checkbox" value="Cream" onchange="applyFilters()"> Cream</label>
+                <label class="filter-option"><input type="checkbox" value="Yogurt" onchange="applyFilters()"> Yogurt</label>
+                <label class="filter-option"><input type="checkbox" value="Flavored Milk" onchange="applyFilters()"> Flavored Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Chocolate Milk" onchange="applyFilters()"> Chocolate Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Coffee" onchange="applyFilters()"> Coffee</label>
+                <label class="filter-option"><input type="checkbox" value="Tea" onchange="applyFilters()"> Tea</label>
+                <label class="filter-option"><input type="checkbox" value="Iced Tea" onchange="applyFilters()"> Iced Tea</label>
+                <label class="filter-option"><input type="checkbox" value="Water" onchange="applyFilters()"> Water</label>
+                <label class="filter-option"><input type="checkbox" value="Coconut Water" onchange="applyFilters()"> Coconut Water</label>
+                <label class="filter-option"><input type="checkbox" value="Wine" onchange="applyFilters()"> Wine</label>
+                <label class="filter-option"><input type="checkbox" value="Soup" onchange="applyFilters()"> Soup</label>
+                <label class="filter-option"><input type="checkbox" value="Broth" onchange="applyFilters()"> Broth</label>
+                <label class="filter-option"><input type="checkbox" value="Sauce" onchange="applyFilters()"> Sauce</label>
+                <label class="filter-option"><input type="checkbox" value="Smoothie" onchange="applyFilters()"> Smoothie</label>
+                <label class="filter-option"><input type="checkbox" value="Protein Shake" onchange="applyFilters()"> Protein Shake</label>
+                <label class="filter-option"><input type="checkbox" value="Baby Food" onchange="applyFilters()"> Baby Food</label>
+                <label class="filter-option"><input type="checkbox" value="Condensed Milk" onchange="applyFilters()"> Condensed Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Flavored Oat" onchange="applyFilters()"> Flavored Oat</label>
+                <label class="filter-option"><input type="checkbox" value="Fresh Juice" onchange="applyFilters()"> Fresh Juice</label>
+                <label class="filter-option"><input type="checkbox" value="Fresh Milk" onchange="applyFilters()"> Fresh Milk</label>
+                <label class="filter-option"><input type="checkbox" value="Laban" onchange="applyFilters()"> Laban</label>
+                <label class="filter-option"><input type="checkbox" value="Mixed Juice" onchange="applyFilters()"> Mixed Juice</label>
+              </div>
+            </div>
+
+            <!-- Material -->
+            <div class="filter-section">
+              <div class="filter-section-title">Material</div>
+              <div class="filter-group-scroll">
+                <label class="filter-option"><input type="checkbox" value="PE-Al-Paper" onchange="applyFilters()"> PE-Al-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="PET-Paper" onchange="applyFilters()"> PET-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="PP" onchange="applyFilters()"> PP</label>
+                <label class="filter-option"><input type="checkbox" value="Paper" onchange="applyFilters()"> Paper</label>
+                <label class="filter-option"><input type="checkbox" value="PE-Paper" onchange="applyFilters()"> PE-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="HDPE" onchange="applyFilters()"> HDPE</label>
+                <label class="filter-option"><input type="checkbox" value="LDPE" onchange="applyFilters()"> LDPE</label>
+                <label class="filter-option"><input type="checkbox" value="OPP" onchange="applyFilters()"> OPP</label>
+                <label class="filter-option"><input type="checkbox" value="PET-Al-Paper" onchange="applyFilters()"> PET-Al-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="Paper-Al-PE" onchange="applyFilters()"> Paper-Al-PE</label>
+                <label class="filter-option"><input type="checkbox" value="Paper-PE" onchange="applyFilters()"> Paper-PE</label>
+                <label class="filter-option"><input type="checkbox" value="PP-Al-Paper" onchange="applyFilters()"> PP-Al-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="EVOH-Paper" onchange="applyFilters()"> EVOH-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="Metalized-PET" onchange="applyFilters()"> Metalized-PET</label>
+                <label class="filter-option"><input type="checkbox" value="Bio-PE-Paper" onchange="applyFilters()"> Bio-PE-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="rPET-Paper" onchange="applyFilters()"> rPET-Paper</label>
+                <label class="filter-option"><input type="checkbox" value="Paperboard Laminate" onchange="applyFilters()"> Paperboard Laminate</label>
+                <label class="filter-option"><input type="checkbox" value="Aseptic Carton" onchange="applyFilters()"> Aseptic Carton</label>
+                <label class="filter-option"><input type="checkbox" value="Slim Aseptic" onchange="applyFilters()"> Slim Aseptic</label>
+                <label class="filter-option"><input type="checkbox" value="Chilled Carton" onchange="applyFilters()"> Chilled Carton</label>
+              </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="filter-section">
+              <div class="filter-section-title">Certifications</div>
+              <div class="filter-group-scroll">
+                <label class="filter-option"><input type="checkbox" value="FSC" onchange="applyFilters()"> FSC</label>
+                <label class="filter-option"><input type="checkbox" value="PEFC" onchange="applyFilters()"> PEFC</label>
+                <label class="filter-option"><input type="checkbox" value="ISO 9001" onchange="applyFilters()"> ISO 9001</label>
+                <label class="filter-option"><input type="checkbox" value="ISO 14001" onchange="applyFilters()"> ISO 14001</label>
+                <label class="filter-option"><input type="checkbox" value="BRC" onchange="applyFilters()"> BRC</label>
+                <label class="filter-option"><input type="checkbox" value="FSSC 22000" onchange="applyFilters()"> FSSC 22000</label>
+                <label class="filter-option"><input type="checkbox" value="Halal" onchange="applyFilters()"> Halal</label>
+                <label class="filter-option"><input type="checkbox" value="Kosher" onchange="applyFilters()"> Kosher</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Grid -->
+      <div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state hidden" id="no-results">
+          <div class="icon">&#128269;</div>
+          <h3>No products found</h3>
+          <p>Try adjusting your filters or search terms.</p>
+          <button class="btn btn-primary btn-sm" onclick="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="qv-modal">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="qv-title">Product Details</h3>
+        <button class="modal-close" onclick="closeQuickView()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="qv-layout">
+          <div class="qv-image">
+            <img id="qv-image" src="" alt="">
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;" id="qv-format"></div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;" id="qv-name"></h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.5;" id="qv-desc"></p>
+            <div class="qv-specs" id="qv-specs"></div>
+            <div id="qv-certs" style="display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <div class="product-price" id="qv-price">$0.00 <span class="unit">/ unit</span></div>
+            </div>
+
+            <!-- Artwork Selection -->
+            <div style="margin-bottom:12px; padding:10px; background:rgba(0,159,232,0.03); border-radius:var(--radius); border:1px dashed var(--border);">
+              <div style="font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Select Your Artwork Design</div>
+              <div id="qv-artwork-picker" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"></div>
+              <div id="qv-artwork-name" style="font-size:11px; color:var(--accent); margin-top:6px;"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label class="form-label" style="margin:0;white-space:nowrap;">Qty:</label>
+              <input type="number" class="form-input" id="qv-qty" value="1000" min="1" style="width:100px;">
+              <button class="btn btn-primary" id="qv-add-btn" onclick="addFromQuickView()">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (!initCommon('products')) throw new Error('Auth required');
+
+    let currentQVProduct = null;
+    let selectedArtworkId = null;
+
+    function selectQvArtwork(id, name) {
+      selectedArtworkId = id;
+      document.querySelectorAll('#qv-artwork-picker .artwork-thumb').forEach(t => t.classList.remove('selected'));
+      const sel = document.querySelector('#qv-artwork-picker .artwork-thumb[data-id="' + id + '"]');
+      if (sel) sel.classList.add('selected');
+      document.getElementById('qv-artwork-name').textContent = 'Selected: ' + name;
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('product-grid');
+      const noResults = document.getElementById('no-results');
+      document.getElementById('result-count').textContent = products.length + ' product' + (products.length !== 1 ? 's' : '');
+
+      if (products.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      grid.innerHTML = products.map(p => `
+        <div class="product-card" onclick="openQuickView(${p.id})">
+          <div class="product-card-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <div class="badges">
+              ${p.certifications.map(c => `<span class="badge badge-cert">${c}</span>`).join('')}
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-cat">${p.format} &middot; ${p.machine}</div>
+            <div class="product-card-title">${p.name}</div>
+            <div class="product-card-tags">
+              <span class="tag">${p.filling}</span>
+              <span class="tag">${p.material}</span>
+            </div>
+            <div class="product-card-footer">
+              <div class="product-price">${formatPrice(p.price)} <span class="unit">/ unit</span></div>
+              <button class="add-cart-btn" onclick="event.stopPropagation();openQuickView(${p.id})" title="Select artwork &amp; add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getCheckedValues(sectionTitle) {
+      const sections = document.querySelectorAll('.filter-section');
+      for (const sec of sections) {
+        const title = sec.querySelector('.filter-section-title');
+        if (title && title.textContent.trim() === sectionTitle) {
+          return Array.from(sec.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
+        }
+      }
+      return [];
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const formats = getCheckedValues('Format');
+      const machines = getCheckedValues('Machine');
+      const fillings = getCheckedValues('Filling');
+      const materials = getCheckedValues('Material');
+      const certs = getCheckedValues('Certifications');
+
+      let filtered = productsData.filter(p => {
+        if (search && !p.name.toLowerCase().includes(search) && !p.filling.toLowerCase().includes(search) && !p.format.toLowerCase().includes(search)) return false;
+        if (formats.length && !formats.includes(p.format)) return false;
+        if (machines.length && !machines.includes(p.machine)) return false;
+        if (fillings.length && !fillings.includes(p.filling)) return false;
+        if (materials.length && !materials.includes(p.material)) return false;
+        if (certs.length && !certs.some(c => p.certifications && p.certifications.includes(c))) return false;
+        return true;
+      });
+
+      renderProducts(filtered);
+    }
+
+    function clearFilters() {
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.filter-panel input[type=checkbox]').forEach(cb => cb.checked = false);
+      renderProducts(productsData);
+    }
+
+    function openQuickView(id) {
+      const p = getProductById(id);
+      if (!p) return;
+      currentQVProduct = p;
+      document.getElementById('qv-title').textContent = 'Product Details';
+      document.getElementById('qv-name').textContent = p.name;
+      document.getElementById('qv-desc').textContent = p.description;
+      document.getElementById('qv-image').src = p.image;
+      document.getElementById('qv-image').alt = p.name;
+      document.getElementById('qv-format').textContent = p.format + ' - ' + p.machine;
+      document.getElementById('qv-price').innerHTML = formatPrice(p.price) + ' <span class="unit">/ unit</span>';
+      document.getElementById('qv-qty').value = p.moq;
+
+      document.getElementById('qv-specs').innerHTML = `
+        <div class="qv-spec"><span class="label">Format</span><span class="value">${p.format}</span></div>
+        <div class="qv-spec"><span class="label">Machine</span><span class="value">${p.machine}</span></div>
+        <div class="qv-spec"><span class="label">Filling</span><span class="value">${p.filling}</span></div>
+        <div class="qv-spec"><span class="label">Material</span><span class="value">${p.material}</span></div>
+        <div class="qv-spec"><span class="label">MOQ</span><span class="value">${p.moq.toLocaleString()} units</span></div>
+      `;
+
+      document.getElementById('qv-certs').innerHTML = p.certifications.map(c => `<span class="badge badge-cert">${c}</span>`).join('');
+
+      // Populate artwork picker
+      selectedArtworkId = null;
+      const artworks = getApprovedArtworks();
+      const picker = document.getElementById('qv-artwork-picker');
+      picker.innerHTML = artworks.map(a => `
+        <div class="artwork-thumb" onclick="selectQvArtwork(${a.id}, '${a.name.replace(/'/g, "\\'")}')" data-id="${a.id}" title="${a.name}">
+          <img src="${a.image}" alt="${a.name}">
+        </div>
+      `).join('') + `
+        <div class="artwork-upload-thumb" onclick="showToast('Upload', 'In production, this opens a file picker to upload your artwork')" title="Upload new artwork">+</div>
+      `;
+      document.getElementById('qv-artwork-name').textContent = artworks.length ? 'Click a design above or upload new' : 'No approved artworks yet. Upload one.';
+
+      document.getElementById('qv-modal').classList.add('show');
+    }
+
+    function closeQuickView() {
+      document.getElementById('qv-modal').classList.remove('show');
+      currentQVProduct = null;
+    }
+
+    function addFromQuickView() {
+      if (!currentQVProduct) return;
+      const qty = parseInt(document.getElementById('qv-qty').value) || 1000;
+      addToCart(currentQVProduct.id, qty, selectedArtworkId || undefined);
+      closeQuickView();
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('qv-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeQuickView();
+    });
+
+    // Initial render
+    renderProducts(productsData);
+  </script>
+</body>
+
+</html>

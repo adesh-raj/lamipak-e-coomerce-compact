@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="home.html">Home</a>
+      <span>/</span>
+      <span>Dashboard</span>
+    </div>
+  </div>
+
+  <div class="page-content container">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <div class="page-header-actions">
+        <a href="products.html" class="btn btn-primary btn-sm">+ New Order</a>
+        <a href="orders.html" class="btn btn-default btn-sm">View All Orders</a>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card accent-border">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value" id="stat-total-orders">0</div>
+        <div class="stat-sub">All time</div>
+      </div>
+      <div class="stat-card success-border">
+        <div class="stat-label">Total Spend</div>
+        <div class="stat-value" id="stat-total-spend">$0</div>
+        <div class="stat-sub">All orders combined</div>
+      </div>
+      <div class="stat-card warning-border">
+        <div class="stat-label">Active Orders</div>
+        <div class="stat-value" id="stat-active-orders">0</div>
+        <div class="stat-sub">Processing + Confirmed</div>
+      </div>
+      <div class="stat-card error-border">
+        <div class="stat-label">Pending Artworks</div>
+        <div class="stat-value" id="stat-pending">0</div>
+        <div class="stat-sub">Awaiting approval</div>
+      </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="layout-2col">
+      <!-- Left: Recent Orders Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Orders</h2>
+          <a href="orders.html" class="btn btn-link btn-sm">View All &rarr;</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Quick Actions + Financial -->
+      <div>
+        <!-- Quick Actions -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="card-body-compact">
+            <a href="products.html" class="btn btn-cta btn-full mb-2" style="justify-content:flex-start;gap:8px;">
+              &#128230; Browse Products
+            </a>
+            <a href="cart.html" class="btn btn-default btn-full mb-2" style="justify-content:flex-start;gap:8px;">
+              &#128722; View Cart (<span id="qa-cart-count">0</span>)
+            </a>
+            <a href="orders.html" class="btn btn-default btn-full mb-2" style="justify-content:flex-start;gap:8px;">
+              &#128196; Track Orders
+            </a>
+            <a href="contact.html" class="btn btn-default btn-full" style="justify-content:flex-start;gap:8px;">
+              &#128172; Contact Support
+            </a>
+          </div>
+        </div>
+
+        <!-- Financial Snapshot -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Financial Snapshot</h2>
+          </div>
+          <div class="card-body-compact">
+            <div class="summary-row">
+              <span class="label">Pending Invoices</span>
+              <span class="value" id="fin-pending">$0</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">This Month Spend</span>
+              <span class="value" id="fin-month">$0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <span class="label">Completed Value</span>
+              <span class="value text-success" id="fin-completed">$0</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">In Progress Value</span>
+              <span class="value text-accent" id="fin-progress">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (!initCommon('home')) throw new Error('Auth required');
+
+    const orders = getOrders();
+
+    // Stats
+    document.getElementById('stat-total-orders').textContent = orders.length;
+    const totalSpend = orders.reduce((s, o) => s + o.total, 0);
+    document.getElementById('stat-total-spend').textContent = formatPrice(totalSpend);
+    const activeOrders = orders.filter(o => o.status === 'processing' || o.status === 'confirmed').length;
+    document.getElementById('stat-active-orders').textContent = activeOrders;
+    const pendingOrders = orders.filter(o => o.status === 'pending').length;
+    document.getElementById('stat-pending').textContent = pendingOrders;
+
+    // Quick action cart count
+    document.getElementById('qa-cart-count').textContent = getCartCount();
+
+    // Financial
+    const completedValue = orders.filter(o => o.status === 'completed').reduce((s, o) => s + o.total, 0);
+    const pendingValue = orders.filter(o => o.status === 'pending').reduce((s, o) => s + o.total, 0);
+    const progressValue = orders.filter(o => o.status === 'processing' || o.status === 'confirmed').reduce((s, o) => s + o.total, 0);
+    document.getElementById('fin-pending').textContent = formatPrice(pendingValue);
+    document.getElementById('fin-month').textContent = formatPrice(totalSpend);
+    document.getElementById('fin-completed').textContent = formatPrice(completedValue);
+    document.getElementById('fin-progress').textContent = formatPrice(progressValue);
+
+    // Recent Orders Table (latest 5)
+    const recentOrders = orders.slice(0, 5);
+    const tbody = document.getElementById('recent-orders-body');
+    recentOrders.forEach(order => {
+      const itemNames = order.items.map(i => {
+        const p = getProductById(i.productId);
+        return p ? p.name.split(' ').slice(0, 2).join(' ') : 'Product';
+      }).join(', ');
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><a href="order-detail.html?id=${order.id}" style="font-weight:600;">${order.id}</a></td>
+        <td style="font-size:12px;color:var(--text-muted)">${formatDate(order.date)}</td>
+        <td style="font-size:12px">${itemNames}</td>
+        <td style="font-weight:700">${formatPrice(order.total)}</td>
+        <td><span class="badge badge-${order.status}">${capitalizeFirst(order.status)}</span></td>
+        <td><a href="order-detail.html?id=${order.id}" class="btn btn-link btn-sm">View</a></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (recentOrders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted" style="padding:24px">No orders yet</td></tr>';
+    }
+  </script>
+</body>
+
+</html>

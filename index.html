@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - Sign In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="login-page">
+    <!-- Left Branding -->
+    <div class="login-left">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:40px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;">LP</div>
+        <span style="font-size:18px;font-weight:700;">LamiPak</span>
+      </div>
+      <h1>Packaging<br>Management Portal</h1>
+      <p>Streamline your packaging orders, track production, and manage your entire supply chain from one unified dashboard.</p>
+      <div class="login-features">
+        <div class="login-feature">
+          <div class="icon">&#128230;</div>
+          <span>Browse and order from 9+ packaging formats</span>
+        </div>
+        <div class="login-feature">
+          <div class="icon">&#128200;</div>
+          <span>Real-time order tracking and status updates</span>
+        </div>
+        <div class="login-feature">
+          <div class="icon">&#128274;</div>
+          <span>Secure enterprise-grade authentication</span>
+        </div>
+        <div class="login-feature">
+          <div class="icon">&#127760;</div>
+          <span>FSC, BRCGS and Halal certified materials</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card -->
+    <div class="login-right">
+      <div class="login-card">
+        <h2>Sign In</h2>
+        <p class="subtitle">Enter your credentials to access the portal</p>
+
+        <div class="login-error" id="login-error">Invalid username or password. Please try again.</div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" id="username" placeholder="Enter your username" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+          <div class="login-footer">
+            <label class="form-checkbox">
+              <input type="checkbox" id="remember"> Remember me
+            </label>
+            <a href="#" class="login-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+        </form>
+
+        <div class="login-divider">or continue with</div>
+
+        <div class="social-btns">
+          <button class="social-btn" onclick="handleLogin(event, true)">SSO / SAML</button>
+          <button class="social-btn" onclick="handleLogin(event, true)">Microsoft</button>
+          <button class="social-btn" onclick="handleLogin(event, true)">Google</button>
+        </div>
+
+        <p style="text-align:center;margin-top:20px;font-size:11px;color:var(--text-light);">
+          Use <strong>admin / admin</strong> to sign in
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (isLoggedIn()) {
+      window.location.href = 'home.html';
+    }
+
+    function handleLogin(e, social) {
+      if (e) e.preventDefault();
+      if (social) {
+        // Social login - auto-login for demo
+        const user = { username: 'admin', name: 'Ahmed Al Rashid', company: 'LamiPak Industries', email: 'ahmed@lamipak.com' };
+        localStorage.setItem('LamiPak_user', JSON.stringify(user));
+        window.location.href = 'home.html';
+        return;
+      }
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      if (login(username, password)) {
+        window.location.href = 'home.html';
+      } else {
+        document.getElementById('login-error').classList.add('show');
+      }
+    }
+  </script>
+</body>
+
+</html>

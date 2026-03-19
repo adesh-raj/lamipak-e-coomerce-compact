@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - Order Detail</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="home.html">Home</a>
+      <span>/</span>
+      <a href="orders.html">My Orders</a>
+      <span>/</span>
+      <span id="bc-order-id">ORD-XXXXXXXX</span>
+    </div>
+  </div>
+
+  <div class="page-content container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 id="order-title">Order Details</h1>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="order-subtitle"></div>
+      </div>
+      <div class="page-header-actions">
+        <span class="badge" id="order-status-badge" style="font-size:12px;padding:4px 12px;"></span>
+        <a href="orders.html" class="btn btn-default btn-sm">&larr; Back to Orders</a>
+      </div>
+    </div>
+
+    <!-- Status Timeline -->
+    <div class="card mb-3">
+      <div class="card-body-compact">
+        <div class="timeline" id="order-timeline"></div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="layout-main-side">
+      <!-- Left: Items Table + Delivery -->
+      <div>
+        <!-- Order Items -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2>Order Items</h2>
+            <span class="text-muted" style="font-size:12px;" id="items-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:50px"></th>
+                  <th>Product</th>
+                  <th>Specs</th>
+                  <th style="text-align:right">Qty</th>
+                  <th style="text-align:right">Unit Price</th>
+                  <th style="text-align:right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="order-items-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Delivery Information</h2>
+          </div>
+          <div class="card-body-compact">
+            <div class="qv-specs">
+              <div class="qv-spec">
+                <span class="label">Delivery Address</span>
+                <span class="value" id="del-address">-</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Expected Delivery</span>
+                <span class="value" id="del-date">-</span>
+              </div>
+              <div class="qv-spec">
+                <span class="label">Notes</span>
+                <span class="value" id="del-notes">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Price Summary + Actions -->
+      <div>
+        <!-- Price Summary -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h2>Price Summary</h2>
+          </div>
+          <div class="card-body-compact">
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value" id="price-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Tax (5% VAT)</span>
+              <span class="value" id="price-tax">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Shipping</span>
+              <span class="value text-success">Free</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total">
+              <span class="label">Total</span>
+              <span class="value" id="price-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Actions</h2>
+          </div>
+          <div class="card-body-compact">
+            <button class="btn btn-default btn-full mb-2" onclick="window.print()">&#128424; Print Order</button>
+            <button class="btn btn-default btn-full mb-2" onclick="reorderItems()">&#128260; Re-order Items</button>
+            <a href="contact.html" class="btn btn-default btn-full">&#128172; Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Not Found State -->
+  <div class="hidden" id="order-not-found">
+    <div class="page-content container">
+      <div class="empty-state">
+        <div class="icon">&#128269;</div>
+        <h3>Order not found</h3>
+        <p>The order you are looking for does not exist.</p>
+        <a href="orders.html" class="btn btn-primary">Back to Orders</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (!initCommon('orders')) throw new Error('Auth required');
+
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('id');
+    const order = orderId ? getOrderById(orderId) : null;
+
+    if (!order) {
+      document.getElementById('order-not-found').classList.remove('hidden');
+    } else {
+      renderOrderDetail(order);
+    }
+
+    function renderOrderDetail(order) {
+      // Breadcrumb & title
+      document.getElementById('bc-order-id').textContent = order.id;
+      document.getElementById('order-title').textContent = order.id;
+      document.getElementById('order-subtitle').textContent = 'Placed on ' + formatDate(order.date);
+      document.title = 'LamiPak - ' + order.id;
+
+      // Status badge
+      const badge = document.getElementById('order-status-badge');
+      badge.textContent = capitalizeFirst(order.status);
+      badge.className = 'badge badge-' + order.status;
+      badge.style.fontSize = '12px';
+      badge.style.padding = '4px 12px';
+
+      // Timeline
+      const statuses = ['pending', 'processing', 'confirmed', 'completed'];
+      const statusLabels = ['Order Placed', 'Processing', 'Confirmed', 'Completed'];
+      const statusIcons = ['&#10003;', '&#9881;', '&#10003;', '&#9733;'];
+      const currentIdx = statuses.indexOf(order.status);
+      const timeline = document.getElementById('order-timeline');
+
+      const progressWidth = currentIdx === 0 ? 0 : (currentIdx / (statuses.length - 1)) * 100;
+      let timelineHTML = `<div class="progress-line" style="width:calc(${progressWidth}% - 40px)"></div>`;
+
+      statuses.forEach((s, i) => {
+        let cls = '';
+        if (i < currentIdx) cls = 'done';
+        else if (i === currentIdx) cls = 'active';
+        timelineHTML += `
+          <div class="tl-step ${cls}">
+            <div class="tl-dot">${i <= currentIdx ? '&#10003;' : (i + 1)}</div>
+            <div class="tl-label">${statusLabels[i]}</div>
+          </div>
+        `;
+      });
+      timeline.innerHTML = timelineHTML;
+
+      // Items table
+      document.getElementById('items-count').textContent = order.items.length + ' item' + (order.items.length !== 1 ? 's' : '');
+      const tbody = document.getElementById('order-items-tbody');
+      tbody.innerHTML = order.items.map(item => {
+        const p = getProductById(item.productId);
+        if (!p) return '';
+        const subtotal = item.price * item.quantity;
+        return `
+          <tr>
+            <td>
+              <div style="width:40px;height:40px;border-radius:4px;overflow:hidden;border:1px solid var(--border);">
+                <img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:600;font-size:13px;">${p.name}</div>
+            </td>
+            <td>
+              <span class="tag">${p.format}</span>
+              <span class="tag">${p.machine}</span>
+            </td>
+            <td style="text-align:right;font-weight:600;">${item.quantity.toLocaleString()}</td>
+            <td style="text-align:right;">${formatPrice(item.price)}</td>
+            <td style="text-align:right;font-weight:700;">${formatPrice(subtotal)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Delivery
+      document.getElementById('del-address').textContent = order.delivery.address || '-';
+      document.getElementById('del-date').textContent = order.delivery.date ? formatDate(order.delivery.date) : '-';
+      document.getElementById('del-notes').textContent = order.delivery.notes || 'None';
+
+      // Price summary
+      const subtotal = order.total;
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+      document.getElementById('price-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('price-tax').textContent = formatPrice(tax);
+      document.getElementById('price-total').textContent = formatPrice(total);
+    }
+
+    function reorderItems() {
+      if (!order) return;
+      order.items.forEach(item => {
+        addToCart(item.productId, item.quantity);
+      });
+      showToast('Added to Cart', 'All items from ' + order.id + ' added to cart');
+    }
+  </script>
+</body>
+
+</html>

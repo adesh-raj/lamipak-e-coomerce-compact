@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LamiPak - My Artworks</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="app-header"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="home.html">Home</a>
+      <span>/</span>
+      <span>My Artworks</span>
+    </div>
+  </div>
+
+  <div class="page-content container">
+    <div class="page-header">
+      <h1>My Artworks</h1>
+      <div class="page-header-actions">
+        <span class="text-muted" id="artwork-count">0 artworks</span>
+        <button class="btn btn-primary" onclick="openUploadModal()">Upload New</button>
+      </div>
+    </div>
+
+    <!-- Status Filter Tabs -->
+    <div class="tabs" id="artwork-tabs">
+      <button class="tab active" data-filter="all" onclick="filterArtworks('all', this)">All <span class="count" id="count-all">0</span></button>
+      <button class="tab" data-filter="approved" onclick="filterArtworks('approved', this)">Approved <span class="count" id="count-approved">0</span></button>
+      <button class="tab" data-filter="pending" onclick="filterArtworks('pending', this)">Pending <span class="count" id="count-pending">0</span></button>
+      <button class="tab" data-filter="rejected" onclick="filterArtworks('rejected', this)">Rejected <span class="count" id="count-rejected">0</span></button>
+    </div>
+
+    <!-- Artwork Grid -->
+    <div class="artwork-grid" id="artwork-grid"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state hidden" id="artwork-empty">
+      <div class="icon">&#127912;</div>
+      <h3>No artworks found</h3>
+      <p>Upload your packaging designs and artwork files here.</p>
+      <button class="btn btn-primary" onclick="openUploadModal()">Upload Artwork</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop" id="upload-modal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h3>Upload New Artwork</h3>
+        <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Artwork Name</label>
+          <input type="text" class="form-input" id="upload-name" placeholder="e.g. My Brand Juice Label v2">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Design File</label>
+          <div class="upload-zone" id="upload-zone" onclick="simulateUpload()">
+            <div id="upload-zone-content">
+              <div style="font-size:32px;color:var(--text-light);margin-bottom:8px;">&#128228;</div>
+              <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Click to upload artwork</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Supports PDF, AI, EPS, TIFF (max 50MB)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Product Type</label>
+            <select class="form-select" id="upload-product-type">
+              <option value="">Select type...</option>
+              <option value="Beverage">Beverage</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Fruit Juice">Fruit Juice</option>
+              <option value="Water">Water</option>
+              <option value="Coffee">Coffee</option>
+              <option value="Tea">Tea</option>
+              <option value="Soup">Soup</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Format</label>
+            <select class="form-select" id="upload-format">
+              <option value="">Select format...</option>
+              <option value="200S">200S</option>
+              <option value="1000B">1000B</option>
+              <option value="LBA1000B">LBA1000B</option>
+              <option value="LBA100B-H">LBA100B-H</option>
+              <option value="TBA-200S">TBA-200S</option>
+              <option value="TBA-250B">TBA-250B</option>
+              <option value="TBA-330S">TBA-330S</option>
+              <option value="TBA-500B">TBA-500B</option>
+              <option value="TBA-1000B">TBA-1000B</option>
+              <option value="LBA-200S">LBA-200S</option>
+              <option value="LBA-250B">LBA-250B</option>
+              <option value="LBA-500B">LBA-500B</option>
+              <option value="SBA-200S">SBA-200S</option>
+              <option value="SBA-330S">SBA-330S</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-input" id="upload-notes" rows="2" placeholder="Any special instructions or version notes..." style="resize:vertical;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeUploadModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="handleUpload()">Submit Artwork</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal-backdrop" id="view-modal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="view-title">Artwork Details</h3>
+        <button class="modal-close" onclick="closeViewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;margin-bottom:16px;">
+          <img id="view-image" src="" alt="" style="max-height:300px;border-radius:var(--radius-md);display:inline-block;">
+        </div>
+        <div id="view-details"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" onclick="closeViewModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    if (!initCommon('artworks')) throw new Error('Auth required');
+
+    let currentFilter = 'all';
+    let uploadedImage = null;
+
+    function renderArtworks() {
+      const artworks = getArtworks();
+      const filtered = currentFilter === 'all' ? artworks : artworks.filter(a => a.status === currentFilter);
+      const grid = document.getElementById('artwork-grid');
+      const empty = document.getElementById('artwork-empty');
+
+      // Update counts
+      document.getElementById('count-all').textContent = artworks.length;
+      document.getElementById('count-approved').textContent = artworks.filter(a => a.status === 'approved').length;
+      document.getElementById('count-pending').textContent = artworks.filter(a => a.status === 'pending').length;
+      document.getElementById('count-rejected').textContent = artworks.filter(a => a.status === 'rejected').length;
+      document.getElementById('artwork-count').textContent = filtered.length + ' artwork' + (filtered.length !== 1 ? 's' : '');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(a => {
+        const badgeClass = a.status === 'approved' ? 'badge-completed' : a.status === 'pending' ? 'badge-pending' : 'badge-cancelled';
+        return `
+          <div class="artwork-card">
+            <div class="artwork-card-image">
+              <img src="${a.image}" alt="${a.name}" loading="lazy">
+              <div class="artwork-card-status">
+                <span class="badge ${badgeClass}">${capitalizeFirst(a.status)}</span>
+              </div>
+            </div>
+            <div class="artwork-card-body">
+              <div class="artwork-card-title">${a.name}</div>
+              <div class="artwork-card-meta">${formatDate(a.uploadDate)} &middot; ${a.productType} &middot; ${a.format}</div>
+              ${a.notes ? '<div class="artwork-card-meta" style="margin-top:2px;font-style:italic;">' + a.notes + '</div>' : ''}
+              <div class="artwork-card-actions">
+                <button class="btn btn-default btn-sm" onclick="viewArtwork(${a.id})">View</button>
+                <button class="btn btn-sm" style="color:var(--error);" onclick="handleDelete(${a.id})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterArtworks(status, tabEl) {
+      currentFilter = status;
+      document.querySelectorAll('#artwork-tabs .tab').forEach(t => t.classList.remove('active'));
+      tabEl.classList.add('active');
+      renderArtworks();
+    }
+
+    function viewArtwork(id) {
+      const a = getArtworks().find(art => art.id === id);
+      if (!a) return;
+      document.getElementById('view-title').textContent = a.name;
+      document.getElementById('view-image').src = a.image;
+      document.getElementById('view-image').alt = a.name;
+      const badgeClass = a.status === 'approved' ? 'badge-completed' : a.status === 'pending' ? 'badge-pending' : 'badge-cancelled';
+      document.getElementById('view-details').innerHTML = `
+        <div class="qv-specs">
+          <div class="qv-spec"><span class="label">Status</span><span class="value"><span class="badge ${badgeClass}">${capitalizeFirst(a.status)}</span></span></div>
+          <div class="qv-spec"><span class="label">Upload Date</span><span class="value">${formatDate(a.uploadDate)}</span></div>
+          <div class="qv-spec"><span class="label">Product Type</span><span class="value">${a.productType}</span></div>
+          <div class="qv-spec"><span class="label">Format</span><span class="value">${a.format}</span></div>
+          ${a.notes ? '<div class="qv-spec"><span class="label">Notes</span><span class="value">' + a.notes + '</span></div>' : ''}
+        </div>
+      `;
+      document.getElementById('view-modal').classList.add('show');
+    }
+
+    function closeViewModal() {
+      document.getElementById('view-modal').classList.remove('show');
+    }
+
+    function handleDelete(id) {
+      if (confirm('Delete this artwork? This action cannot be undone.')) {
+        deleteArtwork(id);
+        showToast('Deleted', 'Artwork removed successfully');
+        renderArtworks();
+      }
+    }
+
+    function openUploadModal() {
+      uploadedImage = null;
+      document.getElementById('upload-name').value = '';
+      document.getElementById('upload-product-type').value = '';
+      document.getElementById('upload-format').value = '';
+      document.getElementById('upload-notes').value = '';
+      document.getElementById('upload-zone-content').innerHTML = `
+        <div style="font-size:32px;color:var(--text-light);margin-bottom:8px;">&#128228;</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Click to upload artwork</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Supports PDF, AI, EPS, TIFF (max 50MB)</div>
+      `;
+      document.getElementById('upload-modal').classList.add('show');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('upload-modal').classList.remove('show');
+    }
+
+    function simulateUpload() {
+      // Simulate file upload by picking a random image from customer_designs
+      const folders = ['OAT/FLOAT', 'RFG/RFG', 'Unikai/UNIKAI'];
+      const folder = folders[Math.floor(Math.random() * folders.length)];
+      const num = Math.floor(Math.random() * 9) + 1;
+      uploadedImage = 'images/customer_designs/' + folder + '-' + num + '.jpg';
+
+      document.getElementById('upload-zone-content').innerHTML = `
+        <img src="${uploadedImage}" alt="Preview" style="max-height:120px;border-radius:var(--radius);display:inline-block;margin-bottom:8px;">
+        <div style="font-size:12px;font-weight:600;color:var(--success);">File uploaded successfully</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Click to replace</div>
+      `;
+    }
+
+    function handleUpload() {
+      const name = document.getElementById('upload-name').value.trim();
+      const productType = document.getElementById('upload-product-type').value;
+      const format = document.getElementById('upload-format').value;
+      const notes = document.getElementById('upload-notes').value.trim();
+
+      if (!name) {
+        showToast('Missing Info', 'Please enter an artwork name');
+        return;
+      }
+      if (!uploadedImage) {
+        showToast('Missing File', 'Please upload an artwork file');
+        return;
+      }
+      if (!productType) {
+        showToast('Missing Info', 'Please select a product type');
+        return;
+      }
+      if (!format) {
+        showToast('Missing Info', 'Please select a format');
+        return;
+      }
+
+      addArtwork({
+        name: name,
+        image: uploadedImage,
+        productType: productType,
+        format: format,
+        notes: notes
+      });
+
+      closeUploadModal();
+      showToast('Uploaded', 'Artwork submitted for review');
+      renderArtworks();
+    }
+
+    // Close modals on backdrop click
+    document.getElementById('upload-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeUploadModal();
+    });
+    document.getElementById('view-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeViewModal();
+    });
+
+    // Initial render
+    renderArtworks();
+  </script>
+</body>
+
+</html>
